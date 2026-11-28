@@ -1,5 +1,6 @@
 import { useNavigate, useLocation } from "react-router-dom";
 import { useState, useEffect } from "react";
+import sritLogo from "../assets/srit logo.png";
 
 const Header = () => {
   const navigate = useNavigate();
@@ -62,7 +63,7 @@ const Header = () => {
               onClick={() => navigate("/")}
             >
               <div className="w-10 h-10 flex items-center justify-center font-bold text-xl">
-                <img src="./src/assets/srit logo.png" alt=""  />
+                <img src={sritLogo} alt="SRIT Alumni Logo" />
               </div>
               <h1 className="font-extrabold text-xl sm:text-2xl tracking-tight text-gradient hidden sm:block">
                 SRIT Alumni
