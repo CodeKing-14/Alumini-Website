@@ -1,6 +1,7 @@
 import { Outlet, useNavigate } from "react-router-dom";
 import { useState, useEffect, useRef } from "react";
 import Footer from "./Footer";
+import { apiUrl } from "../lib/apiBase";
 
 export const alumniEvents = [
   {
@@ -220,7 +221,7 @@ const Events = () => {
   const fetchEvents = async () => {
     try {
       setLoading(true);
-      const response = await fetch("/api/events");
+      const response = await fetch(apiUrl("/events"));
 
       if (!response.ok) {
         throw new Error("Failed to fetch events");
@@ -267,7 +268,7 @@ const Events = () => {
       formData.append("eventType", eventForm.eventType);
       eventImages.forEach((file) => formData.append("images", file));
 
-      const response = await fetch("/api/events", {
+      const response = await fetch(apiUrl("/events"), {
         method: "POST",
         headers: { Authorization: `Bearer ${token}` },
         body: formData,
@@ -305,7 +306,7 @@ const Events = () => {
         alert("Please log in as Admin to delete events.");
         return;
       }
-      const response = await fetch(`/api/events/${id}`, {
+      const response = await fetch(apiUrl(`/events/${id}`), {
         method: "DELETE",
         headers: { Authorization: `Bearer ${token}` },
       });

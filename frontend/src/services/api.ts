@@ -1,4 +1,5 @@
 // src/services/api.ts
+import { apiUrl } from "../lib/apiBase";
 
 export const USE_MOCK = false; 
 // 🔥 Change to false when backend is ready
@@ -78,7 +79,7 @@ export async function getProfile(): Promise<AlumniProfile> {
   if (USE_MOCK) return Promise.resolve(mockProfile);
 
   const token = getAuthToken();
-  const res = await fetch("/api/me", {
+  const res = await fetch(apiUrl("/me"), {
     headers: {
       "Content-Type": "application/json",
       ...(token ? { Authorization: `Bearer ${token}` } : {}),
@@ -97,7 +98,7 @@ export async function updateProfile(
   if (USE_MOCK) return Promise.resolve({ ...mockProfile, ...data });
 
   const token = getAuthToken();
-  const res = await fetch("/api/me", {
+  const res = await fetch(apiUrl("/me"), {
     method: "PUT",
     headers: { 
       "Content-Type": "application/json",
@@ -126,7 +127,7 @@ export async function uploadPhoto(
   const formData = new FormData();
   formData.append("photo", file);
 
-  const res = await fetch("/api/me/photo", {
+  const res = await fetch(apiUrl("/me/photo"), {
     method: "POST",
     headers: {
       ...(token ? { Authorization: `Bearer ${token}` } : {}),
@@ -141,7 +142,7 @@ export async function getRegisteredEvents(): Promise<RegisteredEvent[]> {
   if (USE_MOCK) return Promise.resolve(mockEvents);
 
   const token = getAuthToken();
-  const res = await fetch("/api/me/events", {
+  const res = await fetch(apiUrl("/me/events"), {
     headers: {
       ...(token ? { Authorization: `Bearer ${token}` } : {}),
     },
@@ -152,7 +153,7 @@ export async function getRegisteredEvents(): Promise<RegisteredEvent[]> {
 export async function logout(): Promise<void> {
   const token = getAuthToken();
   try {
-    await fetch("/api/auth/logout", {
+    await fetch(apiUrl("/auth/logout"), {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -180,20 +181,20 @@ export async function deleteAccount(): Promise<{ message: string }> {
     ...(token ? { Authorization: `Bearer ${token}` } : {}),
   };
 
-  let res = await fetch("/api/me", {
+  let res = await fetch(apiUrl("/me"), {
     method: "DELETE",
     headers,
   });
 
   // Fallback to alternative routes if proxy or router configuration differs
   if (res.status === 404 || res.status === 405) {
-    res = await fetch("/api/profile", {
+    res = await fetch(apiUrl("/profile"), {
       method: "DELETE",
       headers,
     });
   }
   if (res.status === 404 || res.status === 405) {
-    res = await fetch("/api/auth/me", {
+    res = await fetch(apiUrl("/auth/me"), {
       method: "DELETE",
       headers,
     });

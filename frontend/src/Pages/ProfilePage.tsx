@@ -8,6 +8,7 @@ import {
   logout,
   deleteAccount,
 } from "../services/api";
+import { resolveAssetUrl } from "../lib/apiBase";
 
 import type { AlumniProfile, RegisteredEvent } from "../services/api";
 
@@ -186,7 +187,7 @@ const ProfilePage: React.FC = () => {
                 <div className="relative inline-block group">
                   <div className="w-32 h-32 sm:w-40 sm:h-40 mx-auto rounded-full p-1.5 bg-white shadow-lg">
                     <img
-                      src={profile?.photoUrl || "https://randomuser.me/api/portraits/lego/1.jpg"}
+                      src={resolveAssetUrl(profile?.photoUrl) || "https://randomuser.me/api/portraits/lego/1.jpg"}
                       alt="Profile"
                       className="w-full h-full object-cover rounded-full border-4 border-slate-50"
                     />

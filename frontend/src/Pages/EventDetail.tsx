@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { useParams, useNavigate, Outlet } from "react-router-dom";
 import Footer from "./Footer";
+import { apiUrl, resolveAssetUrl } from "../lib/apiBase";
 
 type EventPhoto = {
     id: number;
@@ -33,7 +34,7 @@ const EventDetail: React.FC = () => {
         const fetchEvent = async () => {
             try {
                 setLoading(true);
-                const response = await fetch(`/api/events/${eventId}`);
+                const response = await fetch(apiUrl(`/events/${eventId}`));
                 if (!response.ok) throw new Error("Failed to fetch event details");
 
                 const data = await response.json();
@@ -65,7 +66,7 @@ const EventDetail: React.FC = () => {
             const uploadFormData = new FormData();
             uploadFormData.append("photo", file);
 
-            const response = await fetch(`/api/events/${eventId}/photos`, {
+            const response = await fetch(apiUrl(`/events/${eventId}/photos`), {
                 method: "POST",
                 headers: { Authorization: `Bearer ${localStorage.getItem("token") || ""}` },
                 body: uploadFormData,
@@ -270,7 +271,7 @@ const EventDetail: React.FC = () => {
                                     >
                                         <div className="relative h-64 overflow-hidden bg-slate-200">
                                             <img
-                                                src={`${photo.image_url}`}
+                                                src={resolveAssetUrl(photo.image_url)}
                                                 alt={`Event photo ${photo.id}`}
                                                 className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                                             />
@@ -304,7 +305,7 @@ const EventDetail: React.FC = () => {
                             </svg>
                         </button>
                         <img
-                            src={`${selectedPhoto.image_url}`}
+                            src={resolveAssetUrl(selectedPhoto.image_url)}
                             alt="Event photo"
                             className="w-full h-full object-contain"
                         />

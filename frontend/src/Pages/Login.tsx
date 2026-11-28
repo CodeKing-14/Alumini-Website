@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import bgImage from "../assets/Collge_Front.jpeg";
+import { apiUrl } from "../lib/apiBase";
 
 const GOOGLE_CLIENT_ID =
   import.meta.env.VITE_GOOGLE_CLIENT_ID ||
@@ -43,7 +44,7 @@ const Login: React.FC = () => {
       setSendingOtp(true);
       setOtpMessage(null);
       setOtpError(null);
-      const res = await fetch("/api/auth/admin-otp/request", {
+      const res = await fetch(apiUrl("/auth/admin-otp/request"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({}),
@@ -130,7 +131,7 @@ const Login: React.FC = () => {
 
     try {
       setLoading(true);
-      const res = await fetch("/api/auth/google", {
+      const res = await fetch(apiUrl("/auth/google"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -223,7 +224,7 @@ const Login: React.FC = () => {
 
       console.log("Attempting login with:", loginEmail);
 
-      const res = await fetch("/api/auth/login", {
+      const res = await fetch(apiUrl("/auth/login"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email: loginEmail, password: loginPassword, role: loginRole }),
@@ -279,7 +280,7 @@ const Login: React.FC = () => {
         ? parseInt(registerBatchYear, 10)
         : undefined;
 
-      const res = await fetch("/api/auth/register", {
+      const res = await fetch(apiUrl("/auth/register"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

@@ -4,6 +4,7 @@ import collegeimage from "./assets/Collge_Front.jpeg";
 import { useState, useEffect } from "react";
 import { alumniEvents } from "./Pages/Events";
 import Footer from "./Pages/Footer";
+import { apiUrl } from "./lib/apiBase";
 
 type GalleryItem = {
   id: number | string;
@@ -42,7 +43,7 @@ const App = () => {
     const fetchGallery = async () => {
       try {
         setGalleryLoading(true);
-        const res = await fetch("/api/gallery");
+        const res = await fetch(apiUrl("/gallery"));
         if (!res.ok) throw new Error("Failed to fetch gallery");
 
         const data = await res.json();

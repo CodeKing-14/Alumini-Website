@@ -1,6 +1,7 @@
 import { Outlet } from "react-router-dom";
 import { useState, useEffect } from "react";
 import Footer from "./Footer";
+import { apiUrl, resolveAssetUrl } from "../lib/apiBase";
 
 export type AlumniMember = {
   id: number | string;
@@ -75,7 +76,7 @@ const Member = () => {
     const fetchMembers = async () => {
       try {
         setLoading(true);
-        const response = await fetch("/api/members");
+        const response = await fetch(apiUrl("/members"));
 
         if (!response.ok) {
           throw new Error("Failed to fetch members");
@@ -201,7 +202,7 @@ const Member = () => {
                   {/* Avatar */}
                   <div className="relative z-10 w-24 h-24 mx-auto mt-4 mb-4 rounded-full p-1 bg-gradient-to-br from-blue-500 to-cyan-400 shadow-md transform group-hover:-translate-y-1 transition-transform duration-300">
                     <img
-                      src={member.image || "https://randomuser.me/api/portraits/lego/1.jpg"}
+                      src={resolveAssetUrl(member.image) || "https://randomuser.me/api/portraits/lego/1.jpg"}
                       alt={member.name}
                       className="w-full h-full rounded-full object-cover border-4 border-white"
                     />

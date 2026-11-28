@@ -1,6 +1,7 @@
 import { Outlet, useNavigate } from "react-router-dom";
 import { useEffect, useMemo, useState, useRef } from "react";
 import Footer from "./Footer";
+import { apiUrl } from "../lib/apiBase";
 
 type GalleryItem = {
   id: number | string;
@@ -99,7 +100,7 @@ const Gallery = () => {
   const fetchGallery = async () => {
     try {
       setLoading(true);
-      const res = await fetch("/api/gallery");
+      const res = await fetch(apiUrl("/gallery"));
       if (!res.ok) throw new Error("Backend server not responding");
 
       const data = await res.json();
@@ -133,7 +134,7 @@ const Gallery = () => {
         alert("Please log in as Admin to delete items.");
         return;
       }
-      const res = await fetch(`/api/gallery/${id}`, {
+      const res = await fetch(apiUrl(`/gallery/${id}`), {
         method: "DELETE",
         headers: { Authorization: `Bearer ${token}` },
       });
@@ -180,7 +181,7 @@ const Gallery = () => {
       formData.append("uploadedBy", uploadedBy.trim() || "Admin");
       files.forEach((f) => formData.append("images", f));
 
-      const res = await fetch("/api/gallery/uploads", {
+      const res = await fetch(apiUrl("/gallery/uploads"), {
         method: "POST",
         headers: {
           Authorization: `Bearer ${token}`,

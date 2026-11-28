@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { Outlet, useNavigate } from "react-router-dom";
 import Footer from "./Footer";
+import { apiUrl } from "../lib/apiBase";
 import {
   Briefcase,
   Building2,
@@ -95,7 +96,7 @@ export default function Jobs() {
     try {
       setLoading(true);
       setError(null);
-      const res = await fetch("/api/jobs");
+      const res = await fetch(apiUrl("/jobs"));
       if (!res.ok) {
         throw new Error("Failed to load jobs");
       }
@@ -158,7 +159,7 @@ export default function Jobs() {
 
     try {
       setSubmitting(true);
-      const res = await fetch("/api/jobs", {
+      const res = await fetch(apiUrl("/jobs"), {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -227,7 +228,7 @@ export default function Jobs() {
 
     try {
       setDeletingId(jobId);
-      const res = await fetch(`/api/jobs/${jobId}`, {
+      const res = await fetch(apiUrl(`/jobs/${jobId}`), {
         method: "DELETE",
         headers: {
           Authorization: `Bearer ${token}`,
