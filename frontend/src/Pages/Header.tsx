@@ -61,8 +61,8 @@ const Header = () => {
               className="flex-shrink-0 cursor-pointer flex items-center gap-3"
               onClick={() => navigate("/")}
             >
-              <div className="w-10 h-10 bg-gradient-to-br from-blue-700 to-indigo-600 rounded-xl flex items-center justify-center text-white font-bold text-xl shadow-md">
-                <img src="./src/assets/srit logo.png" alt="" />
+              <div className="w-10 h-10 flex items-center justify-center font-bold text-xl">
+                <img src="./src/assets/srit logo.png" alt=""  />
               </div>
               <h1 className="font-extrabold text-xl sm:text-2xl tracking-tight text-gradient hidden sm:block">
                 SRIT Alumni
