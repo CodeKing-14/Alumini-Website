@@ -1,5 +1,7 @@
 {
   "rewrites": [
+    { "source": "/api/:path*", "destination": "https://alumini-website-ajtz.onrender.com/api/:path*" },
+    { "source": "/static/:path*", "destination": "https://alumini-website-ajtz.onrender.com/static/:path*" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }

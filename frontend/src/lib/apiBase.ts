@@ -1,4 +1,13 @@
-const rawApiBase = (import.meta.env.VITE_API_BASE_URL || "/api").trim();
+const DEFAULT_PROD_API_URL = "https://alumini-website-ajtz.onrender.com";
+const envApiBase = (import.meta.env.VITE_API_BASE_URL || "").trim();
+
+const rawApiBase = (
+  import.meta.env.PROD
+    ? envApiBase && envApiBase !== "/api"
+      ? envApiBase
+      : DEFAULT_PROD_API_URL
+    : envApiBase || "/api"
+).trim();
 
 const normalized = rawApiBase.replace(/\/+$/, "");
 const isRelativeApiOnly = normalized === "/api" || normalized === "";
